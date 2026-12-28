@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fab E Bikes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#17202a}
+header{background:#101820;color:white;padding:25px 18px;text-align:center}
+header h1{font-size:32px;margin:0}
+header p{color:#b9c7d3}
+nav{background:#202d3a;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{padding:65px 20px;text-align:center;background:#dcecf5}
+.hero h2{font-size:32px}
+.btn{display:inline-block;background:#087cbd;color:white;padding:13px 22px;border-radius:7px;text-decoration:none;margin:8px}
+section{padding:35px 18px;text-align:center}
+.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #ddd}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.card h3{margin-bottom:8px}
+footer{background:#101820;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>FAB E BIKES</h1>
+<p>Your destination for electric bikes</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#bikes">Bikes</a>
+<a href="#sell">Sell</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome to Fab E Bikes</h2>
+<p>Discover electric bikes for sale and explore free bike listings.</p>
+<a class="btn" href="#bikes">Explore Bikes</a>
+</div>
+
+<section id="bikes">
+<h2>Explore Electric Bikes</h2>
+<div class="bikes">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=600" alt="Electric bike">
+<h3>Electric Bike</h3>
+<p>Discover your next electric bike.</p>
+<a class="btn" href="#contact">Enquire</a>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600" alt="Motorbike">
+<h3>Bike Listings</h3>
+<p>Explore available bike listings.</p>
+<a class="btn" href="#contact">Enquire</a>
+</div>
+
+</div>
+</section>
+
+<section id="sell">
+<h2>Sell Your Electric Bike</h2>
+<p>Have an electric bike to sell? Contact Fab E Bikes to get started.</p>
+<a class="btn" href="#contact">List Your Bike</a>
+</section>
+
+<section id="contact">
+<h2>Contact Fab E Bikes</h2>
+<p>Interested in buying or listing a bike?</p>
+<a class="btn" href="mailto:fabebikes@gmail.com">Email Us</a>
+</section>
+
+<footer>
+<p>© 2026 Fab E Bikes. All rights reserved.</p>
+<p>Ride into the future with Fab E Bikes.</p>
+</footer>
+
+</body>
+</html>
