@@ -1,106 +1,508 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAB E BIKES | Official Store</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<title>FAB E BIKES | Premium Electric Showroom</title>
+<meta name="description" content="Discover premium electric dirt bikes and motorcycles at FAB E BIKES.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#080d16;
-  --panel:#111b2b;
-  --blue:#12b8ff;
-  --cyan:#62e5ff;
-  --white:#f5f9ff;
-  --muted:#9aabc0;
-  --gold:#ffd36b;
+:root{
+--bg:#03060c;
+--panel:#101a29;
+--blue:#00baff;
+--cyan:#70eaff;
+--white:#ffffff;
+--muted:#c0ccdc;
+--line:#263c55;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--white)}
+
+body{
+margin:0;
+font-family:'Inter',Arial,sans-serif;
+background:var(--bg);
+color:white;
+font-weight:600;
+}
+
+a{text-decoration:none;color:inherit}
+
 header{
- position:sticky;top:0;z-index:10;background:#080d16f5;
- border-bottom:1px solid #20344b;padding:15px 5%;
- display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap
+position:sticky;
+top:0;
+z-index:100;
+padding:18px 6%;
+background:rgba(3,6,12,.96);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
 }
-.logo{font-size:24px;font-weight:900;color:var(--cyan)}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
-nav a:hover{color:var(--cyan)}
+
+.logo{
+font-family:'Orbitron',sans-serif;
+font-size:26px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--cyan);
+text-shadow:0 0 18px #00baff80;
+}
+
+nav{
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+}
+
+nav a{
+font-family:'Orbitron',sans-serif;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+color:white;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--cyan);
+text-shadow:0 0 15px var(--blue);
+}
+
 .hero{
- padding:75px 6%;min-height:420px;
- background:linear-gradient(90deg,#080d16 5%,#080d16d9 43%,#080d1630),
- url("https://sur-ronbikes.com/cdn/shop/files/sur-ron-ultra-bee-x-2025-off-road-carbon-black_740x.webp?v=1772620699") center/cover;
- display:flex;flex-direction:column;justify-content:center
+min-height:650px;
+padding:90px 7%;
+display:flex;
+align-items:center;
+background:
+linear-gradient(90deg,#03060c 5%,#03060cdb 40%,#03060c30),
+url("https://sur-ronbikes.com/cdn/shop/files/sur-ron-ultra-bee-x-2025-off-road-carbon-black_740x.webp?v=1772620699")
+center/cover no-repeat;
 }
-.hero h1{font-size:clamp(40px,7vw,70px);margin:0 0 15px;font-weight:900}
-.hero h1 span,.section h2 span{color:var(--cyan)}
-.hero p{color:var(--muted);max-width:570px;line-height:1.7}
+
+.hero-content{max-width:680px}
+
+.eyebrow{
+color:var(--cyan);
+font-size:12px;
+font-weight:900;
+letter-spacing:4px;
+}
+
+.hero h1{
+font-family:'Orbitron',sans-serif;
+font-size:clamp(48px,9vw,100px);
+font-weight:900;
+line-height:1.05;
+letter-spacing:-3px;
+text-transform:uppercase;
+margin:20px 0;
+text-shadow:0 5px 30px #000;
+}
+
+.hero h1 span{
+color:var(--cyan);
+text-shadow:0 0 30px #00baff80;
+}
+
+.hero p{
+max-width:520px;
+font-size:16px;
+font-weight:700;
+line-height:1.9;
+color:#e0eafa;
+}
+
 .btn{
- display:inline-block;border:0;border-radius:8px;padding:14px 20px;
- background:var(--blue);color:#00111c;font-weight:900;
- text-decoration:none;cursor:pointer;margin-top:12px
+display:inline-block;
+padding:17px 27px;
+margin-top:20px;
+border-radius:5px;
+background:var(--blue);
+color:#00101b;
+font-family:'Orbitron',sans-serif;
+font-weight:900;
+font-size:11px;
+letter-spacing:1px;
+border:1px solid var(--blue);
+cursor:pointer;
+text-align:center;
+box-shadow:0 0 18px #00baff35;
+transition:.3s;
 }
-.btn:hover{background:var(--cyan)}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.section{padding:48px 5%}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
-.section h2{font-size:30px;font-weight:900;margin:0}
-.note{color:var(--muted);font-size:13px;line-height:1.6}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+
+.btn:hover{
+background:transparent;
+color:var(--cyan);
+transform:translateY(-5px);
+box-shadow:0 0 30px #00baff90;
+}
+
+.btn-outline{
+background:transparent;
+color:white;
+border-color:#8294aa;
+margin-left:10px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+padding:32px 6%;
+background:#09111d;
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+}
+
+.stat{text-align:center}
+
+.stat strong{
+display:block;
+font-family:'Orbitron',sans-serif;
+font-size:clamp(18px,3vw,28px);
+font-weight:900;
+color:var(--cyan);
+}
+
+.stat span{
+font-size:10px;
+font-weight:900;
+color:var(--muted);
+letter-spacing:2px;
+}
+
+.section{padding:85px 6%}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:35px;
+}
+
+.section-title h2{
+font-family:'Orbitron',sans-serif;
+font-size:clamp(30px,5vw,48px);
+font-weight:900;
+letter-spacing:-1px;
+margin:12px 0;
+}
+
+.section-title h2 span{color:var(--cyan)}
+
+.section-title p{
+color:var(--muted);
+font-size:13px;
+font-weight:700;
+}
+
+.filters{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
 input,select,textarea{
- background:#111b2b;color:white;border:1px solid #30445c;
- padding:13px;border-radius:8px;font:inherit
+background:#101722;
+color:white;
+border:1px solid #34465b;
+border-radius:6px;
+padding:14px;
+font:inherit;
+outline:none;
 }
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid #20344b;border-radius:14px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:var(--blue)}
-.bike-image{width:100%;height:230px;object-fit:cover;background:#e9edf2;display:block}
-.card-body{padding:17px}
-.card h3{margin:0 0 9px;font-size:19px}
-.price{font-size:19px;font-weight:900;color:var(--cyan)}
-.tag{display:inline-block;background:#123b32;color:#72ffc5;border-radius:5px;padding:6px 9px;font-size:11px;font-weight:900;margin-bottom:10px}
-.sale-tag{background:#48221c;color:#ffb49d}
-.card .btn{width:100%;text-align:center}
-.christmas{
- overflow:hidden;margin:15px 4%;padding:48px 5%;
- border:2px solid var(--gold);border-radius:22px;
- background:radial-gradient(circle at 90% 15%,#ffcf6a55,transparent 25%),linear-gradient(125deg,#780e19,#bd1825 48%,#103e2a)
+
+input:focus,textarea:focus,select:focus{
+border-color:var(--blue);
+box-shadow:0 0 12px #00baff30;
 }
-.christmas h2{text-align:center;font-size:clamp(32px,6vw,58px);color:#fff;margin:0 0 12px}
-.christmas .sub{text-align:center;color:#ffe8b4;font-size:18px;font-weight:bold;line-height:1.6}
-.gift-stamp{
- width:105px;height:105px;border:3px dashed var(--gold);
- border-radius:50%;display:flex;align-items:center;justify-content:center;
- margin:24px auto;background:#9e101c;font-size:37px
+
+.filters input{
+flex:1;
+min-width:180px;
 }
-.delivery{text-align:center;color:#fff;font-weight:900;font-size:18px;margin:15px 0}
-.gift-button{display:block;width:max-content;max-width:100%;margin:20px auto 0;background:var(--gold);color:#50100c;padding:16px 27px}
-.fine{text-align:center;color:#ffe8b4;font-size:12px;margin-top:17px}
-.sale-banner{
- background:linear-gradient(120deg,#50100d,#a51c16,#24100e);
- border:1px solid #ffad65;border-radius:15px;padding:25px;text-align:center;margin-bottom:22px
+
+.filters select{min-width:170px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
 }
-.sale-banner h3{font-size:clamp(25px,5vw,40px);color:#ffd36b;margin:0 0 8px}
-.detail{display:none;padding:35px 5%;background:#0d1725;border-top:1px solid #29415a}
-.detail-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;align-items:center}
-.detail img{width:100%;max-height:420px;object-fit:contain;background:#e9edf2;border-radius:12px}
-.color-choice{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.color-choice button{border:1px solid #52657b;background:#17263a;color:white;padding:10px 14px;border-radius:7px;cursor:pointer}
-.color-choice button.selected{border-color:var(--cyan);background:#12405b}
-.order-form{max-width:650px;background:var(--panel);border:1px solid #29415a;border-radius:14px;padding:22px;margin-top:20px}
-.order-form input,.order-form textarea{width:100%;margin:7px 0}
-.order-form textarea{min-height:110px;resize:vertical}
-.status{font-weight:bold;margin-top:12px}
-footer{padding:35px 5%;background:#050910;color:var(--muted);text-align:center;line-height:1.8}
+
+.card{
+background:linear-gradient(145deg,#111c2b,#080e18);
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden;
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:var(--blue);
+box-shadow:0 15px 40px #0008;
+}
+
+.image-wrap{
+position:relative;
+overflow:hidden;
+background:#e9edf2;
+}
+
+.bike-image{
+width:100%;
+height:250px;
+object-fit:cover;
+display:block;
+transition:transform .5s;
+}
+
+.card:hover .bike-image{transform:scale(1.06)}
+
+.tag{
+position:absolute;
+top:15px;
+left:15px;
+background:var(--blue);
+color:#00111c;
+padding:8px 11px;
+font-family:'Orbitron',sans-serif;
+font-size:9px;
+font-weight:900;
+letter-spacing:1px;
+border-radius:3px;
+}
+
+.card-body{padding:22px}
+
+.card h3{
+font-family:'Orbitron',sans-serif;
+font-size:18px;
+font-weight:900;
+letter-spacing:.5px;
+color:white;
+}
+
+.card p{
+font-size:13px;
+font-weight:600;
+color:var(--muted);
+line-height:1.8;
+}
+
+.price{
+font-family:'Orbitron',sans-serif;
+font-size:17px;
+font-weight:900;
+color:var(--cyan);
+text-shadow:0 0 15px #00baff55;
+margin:15px 0;
+}
+
+.specs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin:18px 0;
+}
+
+.spec{
+background:#080f19;
+padding:12px;
+border:1px solid #1e354d;
+border-radius:6px;
+font-size:11px;
+font-weight:700;
+color:var(--muted);
+}
+
+.spec b{
+display:block;
+font-family:'Orbitron',sans-serif;
+font-size:11px;
+font-weight:900;
+color:var(--cyan);
+margin-bottom:5px;
+}
+
+.card .btn{width:100%}
+
+.promo{
+margin:15px 5%;
+padding:65px 20px;
+border-radius:15px;
+border:1px solid #e7b75d;
+text-align:center;
+background:
+radial-gradient(circle at 80% 10%,#ffdb7950,transparent 30%),
+linear-gradient(120deg,#5c1016,#a71c26,#103d2b);
+}
+
+.promo h2{
+font-family:'Orbitron',sans-serif;
+font-size:clamp(30px,6vw,58px);
+font-weight:900;
+color:#ffe0a0;
+margin:20px 0;
+text-shadow:0 3px 15px #0008;
+}
+
+.promo p{
+color:#ffe8c0;
+font-size:16px;
+font-weight:800;
+line-height:1.8;
+}
+
+.gift-icon{font-size:65px;margin:15px}
+
+.promo .btn{
+background:#ffd36b;
+border-color:#ffd36b;
+color:#41100a;
+}
+
+.sale{
+background:linear-gradient(120deg,#101e30,#07101b);
+border:1px solid #23405c;
+border-radius:14px;
+padding:50px 25px;
+text-align:center;
+}
+
+.sale h2{
+font-family:'Orbitron',sans-serif;
+font-weight:900;
+font-size:clamp(32px,6vw,52px);
+}
+
+.sale h2 span{color:var(--cyan)}
+
+.sale p{
+color:var(--muted);
+line-height:1.8;
+font-size:14px;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.about-box{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:10px;
+padding:27px;
+transition:.3s;
+}
+
+.about-box:hover{border-color:var(--blue)}
+
+.about-box h3{
+font-family:'Orbitron',sans-serif;
+font-size:14px;
+font-weight:900;
+letter-spacing:1px;
+color:var(--cyan);
+}
+
+.about-box p{
+color:var(--muted);
+font-size:14px;
+font-weight:600;
+line-height:1.9;
+}
+
+.contact{
+background:#0b121e;
+}
+
+.order-form{
+max-width:650px;
+margin:30px auto 0;
+padding:28px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+}
+
+.order-form label{
+display:block;
+font-family:'Orbitron',sans-serif;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+color:var(--cyan);
+margin-top:17px;
+}
+
+.order-form input,
+.order-form textarea{
+width:100%;
+margin-top:8px;
+font-size:14px;
+font-weight:600;
+}
+
+.order-form textarea{
+min-height:120px;
+resize:vertical;
+}
+
+.order-form button{width:100%}
+
+footer{
+padding:50px 6% 25px;
+background:#03060b;
+border-top:1px solid var(--line);
+text-align:center;
+color:var(--muted);
+line-height:2;
+}
+
+footer strong{
+font-family:'Orbitron',sans-serif;
+font-size:28px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--cyan);
+}
+
 footer a{color:var(--cyan)}
-@media(max-width:600px){
- header{align-items:flex-start}
- nav{gap:12px}
- .hero{padding-top:55px}
- .christmas{margin:10px 3%;padding:35px 17px}
+
+@media(max-width:650px){
+header{justify-content:center}
+nav{justify-content:center;gap:13px}
+nav a{font-size:9px}
+.hero{
+min-height:550px;
+padding:65px 6%;
+background-position:60% center;
+}
+.hero h1{letter-spacing:-2px}
+.btn-outline{margin-left:0}
+.section{padding:60px 5%}
+.stats{padding:25px 3%;gap:5px}
+.stat span{font-size:8px}
+.promo{padding:45px 15px}
+.order-form{padding:20px}
 }
 </style>
 </head>
@@ -108,371 +510,260 @@ footer a{color:var(--cyan)}
 <body>
 
 <header>
- <div class="logo">⚡ FAB E BIKES</div>
- <nav>
-  <a href="#home">HOME</a>
-  <a href="#shop">BIKES</a>
-  <a href="#free">🎁 FREE GIFTS</a>
-  <a href="#sale">SALE</a>
-  <a href="#about">ABOUT</a>
-  <a href="#contact">CONTACT</a>
- </nav>
+<div class="logo">⚡ FAB E BIKES</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#shop">COLLECTION</a>
+<a href="#promo">FREE GIFTS</a>
+<a href="#sale">OFFERS</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
 </header>
 
+<!-- HERO -->
 <section class="hero" id="home">
- <h1>RIDE THE <span>FUTURE.</span></h1>
- <p>Welcome to FAB E BIKES. Explore electric dirt bikes, discover your favourite models and check out our special offers.</p>
- <a class="btn" href="#shop">EXPLORE OUR BIKES →</a>
+<div class="hero-content">
+<div class="eyebrow">THE FUTURE IS ELECTRIC</div>
+<h1>RIDE BEYOND <span>LIMITS.</span></h1>
+<p>
+Discover premium electric dirt bikes and high-performance
+electric motorcycles. Experience powerful design,
+modern technology and a new way to ride.
+</p>
+<a href="#shop" class="btn">EXPLORE COLLECTION →</a>
+<a href="#contact" class="btn btn-outline">CONTACT US</a>
+</div>
 </section>
 
+<!-- STATS -->
+<div class="stats">
+<div class="stat">
+<strong>100%</strong>
+<span>ELECTRIC FUTURE</span>
+</div>
+<div class="stat">
+<strong>PREMIUM</strong>
+<span>BIKE COLLECTION</span>
+</div>
+<div class="stat">
+<strong>24/7</strong>
+<span>ONLINE ENQUIRIES</span>
+</div>
+</div>
+
+<!-- BIKE COLLECTION -->
 <section class="section" id="shop">
- <div class="section-head">
-  <h2>OUR <span>E-BIKES</span></h2>
-  <span class="note">Explore the full collection</span>
- </div>
 
- <div class="filters">
-  <input id="search" type="search" placeholder="Search for a bike...">
-  <select id="brand">
-   <option value="all">All brands</option>
-   <option value="Sur-Ron">Sur-Ron</option>
-   <option value="Talaria">Talaria</option>
-   <option value="Yozma">Yozma</option>
-   <option value="Segway">Segway</option>
-   <option value="E Ride Pro">E Ride Pro</option>
-   <option value="Other">Other</option>
-  </select>
- </div>
+<div class="section-title">
+<div>
+<div class="eyebrow">THE FAB COLLECTION</div>
+<h2>CHOOSE YOUR <span>RIDE.</span></h2>
+</div>
+<p>Find the electric bike that matches your lifestyle.</p>
+</div>
 
- <div class="grid" id="shopGrid"></div>
+<div class="filters">
+<input id="search" placeholder="Search your favourite bike..." oninput="filterBikes()">
+
+<select id="category" onchange="filterBikes()">
+<option value="all">All Categories</option>
+<option value="dirt">Electric Dirt Bikes</option>
+<option value="road">Electric Motorcycles</option>
+</select>
+</div>
+
+<div class="grid" id="bikeGrid">
+
+<div class="card" data-name="Yozma Electric Bike" data-category="dirt">
+<div class="image-wrap">
+<img class="bike-image"
+src="https://mokderncycle.com/cdn/shop/files/2-1000x1000w_1400x.jpg?v=1688611998"
+alt="Yozma Electric Bike">
+<span class="tag">FEATURED</span>
+</div>
+<div class="card-body">
+<h3>Yozma Electric Bike</h3>
+<p>Discover electric off-road performance and modern styling.</p>
+<div class="price">PRICE ON REQUEST</div>
+<div class="specs">
+<div class="spec"><b>ELECTRIC</b>Motor</div>
+<div class="spec"><b>OFF-ROAD</b>Design</div>
+</div>
+<a class="btn" href="#contact" onclick="selectBike('Yozma Electric Bike')">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card" data-name="Sur-Ron Ultra Bee" data-category="dirt">
+<div class="image-wrap">
+<img class="bike-image"
+src="https://sur-ronbikes.com/cdn/shop/files/sur-ron-ultra-bee-x-2025-off-road-carbon-black_740x.webp?v=1772620699"
+alt="Sur Ron Ultra Bee">
+<span class="tag">PREMIUM</span>
+</div>
+<div class="card-body">
+<h3>Sur-Ron Ultra Bee</h3>
+<p>Premium electric dirt bike for adventure-loving riders.</p>
+<div class="price">PRICE ON REQUEST</div>
+<div class="specs">
+<div class="spec"><b>ELECTRIC</b>Motor</div>
+<div class="spec"><b>ADVENTURE</b>Performance</div>
+</div>
+<a class="btn" href="#contact" onclick="selectBike('Sur-Ron Ultra Bee')">ORDER NOW →</a>
+</div>
+</div>
+
+<div class="card" data-name="Segway X260" data-category="dirt">
+<div class="image-wrap">
+<img class="bike-image"
+src="https://motoplex.com.do/assets/img/motocicletas/segway/X260.jpg"
+alt="Segway X260">
+<span class="tag">POPULAR</span>
+</div>
+<div class="card-body">
+<h3>Segway X260</h3>
+<p>Explore electric off-road riding with modern design.</p>
+<div class="price">PRICE ON REQUEST</div>
+<div class="specs">
+<div class="spec"><b>ELECTRIC</b>Motor</div>
+<div class="spec"><b>OFF-ROAD</b>Adventure</div>
+</div>
+<a class="btn" href="#contact" onclick="selectBike('Segway X260')">ORDER NOW →</a>
+</div>
+</div>
+
+</div>
 </section>
 
-<section class="christmas" id="free">
- <h2>🎁 CHRISTMAS GIFT GIVEAWAY 🎁</h2>
- <p class="sub">MAKE THIS SEASON UNFORGETTABLE!</p>
- <div class="gift-stamp">🎄🎁</div>
- <p class="sub">YOUR NEXT ELECTRIC RIDE COULD BE A GIFT!</p>
- <div class="delivery">FREE BIKE OFFER • $50 DELIVERY FEE</div>
- <a href="#freeBikes" class="btn gift-button">🎁 VIEW FREE E-BIKES</a>
- <p class="fine">Promotional offers are subject to confirmation, availability and delivery terms.</p>
+<!-- CHRISTMAS PROMOTION -->
+<section class="promo" id="promo">
+<div class="eyebrow">SEASONAL SPECIAL</div>
+<div class="gift-icon">🎁</div>
+<h2>CHRISTMAS GIFT EVENT</h2>
+<p>
+Celebrate the season with FAB E BIKES.<br>
+FREE GIFT WITH QUALIFYING PURCHASES!
+</p>
+<a href="#contact" class="btn">CLAIM YOUR GIFT →</a>
+<p style="font-size:11px">
+Terms and conditions apply. Confirm gift availability before ordering.
+</p>
 </section>
 
-<section class="section" id="freeBikes">
- <div class="section-head">
-  <h2>🎁 <span>FREE E-BIKES</span></h2>
-  <span class="note">Promotional collection</span>
- </div>
- <p class="note">Selected promotional bikes are listed here. Delivery fee is $50. Confirm the offer before ordering.</p>
- <div class="grid" id="freeGrid"></div>
-</section>
-
+<!-- SPECIAL OFFERS -->
 <section class="section" id="sale">
- <div class="sale-banner">
-  <h3>🔥 CHRISTMAS MEGA SALE 🔥</h3>
-  <p>Find your next ride and check out our special bike offers!</p>
- </div>
- <div class="section-head">
-  <h2>BIKES ON <span>SALE</span></h2>
-  <span class="note">Special promotional collection</span>
- </div>
- <div class="grid" id="saleGrid"></div>
+<div class="sale">
+<div class="eyebrow">EXCLUSIVE DEALS</div>
+<h2>THE FAB <span>SALE.</span></h2>
+<p>
+Discover special offers on selected electric bikes.
+Contact our team for current prices and availability.
+</p>
+<a href="#contact" class="btn">GET A SPECIAL QUOTE →</a>
+</div>
 </section>
 
-<section class="detail" id="productDetail">
- <button class="btn" onclick="closeDetail()">← BACK TO BIKES</button>
-
- <div class="detail-content">
-  <div id="detailImage"></div>
-  <div>
-   <h2 id="detailName"></h2>
-   <p id="detailPrice" class="price"></p>
-   <p id="detailDescription"></p>
-   <strong>CHOOSE YOUR COLOUR:</strong>
-   <div class="color-choice" id="colors"></div>
-   <p class="note" id="deliveryInfo"></p>
-   <button class="btn" onclick="showOrderForm()">SEND ORDER ENQUIRY</button>
-  </div>
- </div>
-
- <div class="order-form" id="orderForm" style="display:none">
-  <h2>CONTACT <span style="color:#62e5ff">FAB E BIKES</span></h2>
-  <p class="note">Send your enquiry directly to our email.</p>
-
-  <form id="customerForm">
-   <input id="customerName" type="text" placeholder="Your full name" required>
-   <input id="customerEmail" type="email" placeholder="Your email address" required>
-   <input id="customerPhone" type="tel" placeholder="Your phone number">
-   <textarea id="customerMessage" placeholder="Write your message here..." required></textarea>
-   <button class="btn" id="sendButton" type="submit">SEND MESSAGE →</button>
-   <p class="status" id="emailStatus" aria-live="polite"></p>
-  </form>
- </div>
-</section>
-
+<!-- ABOUT -->
 <section class="section" id="about">
- <h2>ABOUT <span>FAB E BIKES</span></h2>
- <p class="note">Explore electric bike models, browse promotional offers and contact us for product information and availability.</p>
+<div class="section-title">
+<div>
+<div class="eyebrow">WHO WE ARE</div>
+<h2>ABOUT <span>FAB E BIKES.</span></h2>
+</div>
+</div>
+
+<div class="about-grid">
+
+<div class="about-box">
+<h3>⚡ ELECTRIC POWER</h3>
+<p>Explore modern electric bikes designed for exciting riding experiences.</p>
+</div>
+
+<div class="about-box">
+<h3>🏁 PREMIUM STYLE</h3>
+<p>Discover stylish electric motorcycles and dirt bikes from popular brands.</p>
+</div>
+
+<div class="about-box">
+<h3>🤝 CUSTOMER SERVICE</h3>
+<p>Contact our team for product information, availability and ordering assistance.</p>
+</div>
+
+</div>
 </section>
 
-<footer id="contact">
- <h2 style="color:#62e5ff">⚡ FAB E BIKES</h2>
- <p>Electric rides. Powerful adventures.</p>
- <p>Contact our sales team for prices, product availability and delivery enquiries.</p>
- <p>Email: <a href="mailto:fabebikes@gmail.com">fabebikes@gmail.com</a></p>
- <a class="btn" href="mailto:fabebikes@gmail.com?subject=FAB%20E%20BIKES%20Enquiry">CONTACT US BY EMAIL</a>
- <p>© 2026 FAB E BIKES. All rights reserved.</p>
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+
+<div class="section-title">
+<div>
+<div class="eyebrow">LET'S GET YOU RIDING</div>
+<h2>PLACE YOUR <span>ENQUIRY.</span></h2>
+</div>
+</div>
+
+<p style="color:#c0ccdc;text-align:center">
+Complete the form below and send your enquiry directly to FAB E BIKES.
+</p>
+
+<form class="order-form"
+action="https://formsubmit.co/fabebikes@gmail.com"
+method="POST">
+
+<input type="hidden" name="_subject" value="New FAB E BIKES Customer Enquiry">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+
+<label>FULL NAME</label>
+<input type="text" name="Name" placeholder="Enter your full name" required>
+
+<label>EMAIL ADDRESS</label>
+<input type="email" name="Email" placeholder="Enter your email address" required>
+
+<label>PHONE NUMBER</label>
+<input type="tel" name="Phone" placeholder="Enter your phone number" required>
+
+<label>BIKE MODEL</label>
+<input type="text" id="bikeName" name="Bike" placeholder="Bike you are interested in">
+
+<label>YOUR MESSAGE</label>
+<textarea name="Message" placeholder="Write your enquiry here..." required></textarea>
+
+<button type="submit" class="btn">SEND ENQUIRY →</button>
+
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<strong>⚡ FAB E BIKES</strong>
+<p>RIDE BEYOND LIMITS. THE FUTURE IS ELECTRIC.</p>
+<p>Email:
+<a href="mailto:fabebikes@gmail.com">fabebikes@gmail.com</a>
+</p>
+<p>© 2026 FAB E BIKES. ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script>
+function filterBikes(){
+const search=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("category").value;
 
-// EMAILJS SETTINGS
-// Replace these with your real EmailJS details.
+document.querySelectorAll("#bikeGrid .card").forEach(card=>{
+const name=card.dataset.name.toLowerCase();
+const type=card.dataset.category;
 
-const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-
-let emailReady = false;
-
-if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
- emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
- emailReady = true;
-}
-
-// COMPLETE BIKE COLLECTION
-
-const bikes = [
- {
-  name:"Sur-Ron Ultra Bee",
-  brand:"Sur-Ron",
-  price:"Contact for price",
-  image:"https://sur-ronbikes.com/cdn/shop/files/sur-ron-ultra-bee-x-2025-off-road-carbon-black_740x.webp?v=1772620699",
-  description:"Powerful electric off-road motorcycle.",
-  colors:["Black","Blue"]
- },
- {
-  name:"Segway X260",
-  brand:"Segway",
-  price:"Contact for price",
-  image:"https://motoplex.com.do/assets/img/motocicletas/segway/X260.jpg",
-  description:"Electric off-road bike from Segway.",
-  colors:["Black"]
- },
- {
-  name:"Electric Dirt Bike - Blue & Yellow",
-  brand:"Other",
-  price:"Contact for price",
-  image:"https://mokderncycle.com/cdn/shop/files/2-1000x1000w_1400x.jpg?v=1688611998",
-  description:"Electric dirt bike with a sporty design.",
-  colors:["Blue","Yellow"]
- },
- {
-  name:"Yozma IN 10 Pro",
-  brand:"Yozma",
-  price:"Contact for price",
-  image:"https://yozmasport.com/cdn/shop/files/IN-10-PRO-_-_118.png?v=1772675670&width=3840",
-  description:"Yozma IN 10 Pro electric off-road dirt bike.",
-  colors:["Red","Black"]
- },
- {
-  name:"Electric Off-Road Bike",
-  brand:"Other",
-  price:"Contact for price",
-  image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85",
-  description:"Electric off-road motorcycle for adventure riding.",
-  colors:["Black","Yellow"]
- }
-];
-
-const freeBikeNames = ["Yozma IN 10 Pro"];
-
-const saleNames = [
- "Sur-Ron Ultra Bee",
- "Electric Dirt Bike - Blue & Yellow",
- "Electric Off-Road Bike"
-];
-
-let selectedBike = null;
-let selectedColor = "Black";
-let selectedOfferType = "shop";
-
-// PRODUCT IMAGES
-
-function safeImage(bike) {
- return `<img class="bike-image"
- src="${bike.image}"
- alt="${bike.name}"
- loading="lazy"
- onerror="this.onerror=null;this.src='https://placehold.co/600x400/111b2b/62e5ff?text=FAB+E+BIKES'">`;
-}
-
-// PRODUCT CARDS
-
-function card(bike,type="shop") {
- let tag="",price="";
-
- if(type==="free") {
-  tag='<span class="tag">🎁 FREE GIFT OFFER</span>';
-  price='<div class="price">FREE</div><p class="note">Delivery fee: $50</p>';
- } else if(type==="sale") {
-  tag='<span class="tag sale-tag">🔥 SALE OFFER</span>';
-  price='<div class="price">Contact us for sale price</div>';
- } else {
-  price=`<div class="price">${bike.price}</div>`;
- }
-
- const index=bikes.indexOf(bike);
-
- return `
- <article class="card">
-  ${safeImage(bike)}
-  <div class="card-body">
-   ${tag}
-   <h3>${bike.name}</h3>
-   <p class="note">${bike.brand}</p>
-   ${price}
-   <button class="btn" onclick="openDetail(${index},'${type}')">VIEW PRODUCT →</button>
-  </div>
- </article>`;
-}
-
-// DISPLAY PRODUCTS
-
-function renderAll() {
- const query=document.getElementById("search").value.toLowerCase();
- const brand=document.getElementById("brand").value;
-
- const filtered=bikes.filter(b =>
-  b.name.toLowerCase().includes(query) &&
-  (brand==="all" || b.brand===brand)
- );
-
- document.getElementById("shopGrid").innerHTML =
-  filtered.map(b=>card(b)).join("") || "<p>No bikes found.</p>";
-
- document.getElementById("freeGrid").innerHTML =
-  bikes.filter(b=>freeBikeNames.includes(b.name))
-  .map(b=>card(b,"free")).join("");
-
- document.getElementById("saleGrid").innerHTML =
-  bikes.filter(b=>saleNames.includes(b.name))
-  .map(b=>card(b,"sale")).join("");
-}
-
-// PRODUCT DETAILS
-
-function openDetail(index,type) {
- const bike=bikes[index];
- if(!bike)return;
-
- selectedBike=bike;
- selectedOfferType=type;
- selectedColor=bike.colors[0];
-
- document.getElementById("detailName").textContent=bike.name;
- document.getElementById("detailDescription").textContent=bike.description;
- document.getElementById("detailImage").innerHTML=safeImage(bike);
-
- document.getElementById("detailPrice").textContent =
-  type==="free" ? "FREE — $50 delivery fee" :
-  type==="sale" ? "Sale price: Contact us" :
-  bike.price;
-
- document.getElementById("deliveryInfo").textContent =
-  type==="free"
-  ? "Free-bike offer: $50 delivery fee. Confirm availability and terms."
-  : "Please confirm product price and delivery charges before ordering.";
-
- document.getElementById("colors").innerHTML =
-  bike.colors.map(c =>
-   `<button type="button" class="${c===selectedColor?'selected':''}" onclick="chooseColor('${c}',this)">${c}</button>`
-  ).join("");
-
- document.getElementById("orderForm").style.display="none";
- document.getElementById("emailStatus").textContent="";
- document.getElementById("productDetail").style.display="block";
- document.getElementById("productDetail").scrollIntoView({behavior:"smooth"});
-}
-
-function chooseColor(color,button) {
- selectedColor=color;
- document.querySelectorAll("#colors button")
-  .forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
-}
-
-function closeDetail() {
- document.getElementById("productDetail").style.display="none";
-}
-
-function showOrderForm() {
- if(!selectedBike)return;
- document.getElementById("orderForm").style.display="block";
- document.getElementById("orderForm").scrollIntoView({behavior:"smooth"});
-}
-
-// CUSTOMER EMAIL MESSAGING
-
-document.getElementById("customerForm").addEventListener("submit",async function(e) {
- e.preventDefault();
-
- const name=document.getElementById("customerName").value.trim();
- const email=document.getElementById("customerEmail").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const message=document.getElementById("customerMessage").value.trim();
-
- const status=document.getElementById("emailStatus");
- const button=document.getElementById("sendButton");
-
- if(!selectedBike || !name || !email || !message) {
-  status.textContent="Please complete all required fields.";
-  return;
- }
-
- if(!emailReady) {
-  status.textContent="Email service not configured. Please add your EmailJS keys.";
-  return;
- }
-
- button.disabled=true;
- button.textContent="SENDING...";
- status.textContent="Sending your message...";
-
- try {
-  await emailjs.send(
-   EMAILJS_SERVICE_ID,
-   EMAILJS_TEMPLATE_ID,
-   {
-    to_email:"fabebikes@gmail.com",
-    customer_name:name,
-    customer_email:email,
-    customer_phone:phone,
-    bike_name:selectedBike.name,
-    bike_colour:selectedColor,
-    offer_type:selectedOfferType,
-    customer_message:message
-   }
-  );
-
-  status.textContent="✓ Your message has been sent successfully!";
-  document.getElementById("customerForm").reset();
-
- } catch(error) {
-  console.error(error);
-  status.textContent="Message could not be sent. Please try again or email fabebikes@gmail.com.";
- } finally {
-  button.disabled=false;
-  button.textContent="SEND MESSAGE →";
- }
+card.style.display=
+name.includes(search) &&
+(category==="all" || category===type)
+?"block":"none";
 });
+}
 
-// SEARCH AND FILTER
-
-document.getElementById("search").addEventListener("input",renderAll);
-document.getElementById("brand").addEventListener("change",renderAll);
-
-renderAll();
-
+function selectBike(name){
+document.getElementById("bikeName").value=name;
+}
 </script>
+
 </body>
 </html>
